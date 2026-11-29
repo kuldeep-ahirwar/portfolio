@@ -84,19 +84,26 @@ contactForm.addEventListener("submit", function (event) {
   const service = document.getElementById("service").value;
   const message = document.getElementById("message").value.trim();
 
-  if (!name || !email || !service || !message) {
-    formNote.textContent = "Please fill in all fields before sending.";
-    return;
-  }
+  // Your WhatsApp Number
+            const whatsappNumber = "917583093883";
 
-  const subject = encodeURIComponent("Portfolio enquiry from " + name);
-  const body = encodeURIComponent(
-    "Name: " + name + "\n" +
-    "Email: " + email + "\n" +
-    "Service: " + service + "\n\n" +
-    "Project details:\n" + message
-  );
+            if (!name || !email || !message) {
+                alert("Please fill in all required fields.");
+                return;
+            }
 
-  formNote.textContent = "Your email app should open with your message ready.";
-  window.location.href = "mailto:" + yourEmail + "?subject=" + subject + "&body=" + body;
+            const whatsappMessage =
+                "Hello! I have a new website inquiry.%0A%0A" +
+                "Name: " + encodeURIComponent(name) + "%0A" +
+                "Email: " + encodeURIComponent(email) + "%0A" +
+                "Service: " + encodeURIComponent(subject || "Not specified") + "%0A" +
+                "Project Details: " + encodeURIComponent(message);
+
+            const whatsappURL =
+                "https://wa.me/" + whatsappNumber +
+                "?text=" + whatsappMessage;
+
+            window.open(whatsappURL, "_blank");
+
+            contactForm.reset();
 });
